@@ -4,12 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Student;
 use App\Models\Course;
+use App\Models\Enrollment;
 use Illuminate\Http\Request;
 
 class EnrollmentController extends Controller
 {
     /**
-     * Show enrollment form
+     * Display a listing of all enrollments
+     */
+    public function index()
+    {
+        $enrollments = Enrollment::with(['student', 'course'])->latest()->get();
+        return view('enrollments.index', compact('enrollments'));
+    }
+
+    /**
+     * Show the form for creating a new enrollment
      */
     public function create()
     {
@@ -19,7 +29,7 @@ class EnrollmentController extends Controller
     }
 
     /**
-     * Store a new enrollment with business rules
+     * Store a newly created enrollment
      */
     public function store(Request $request)
     {
@@ -28,33 +38,47 @@ class EnrollmentController extends Controller
             'course_id' => 'required|exists:courses,id'
         ]);
 
-        $student = Student::findOrFail($request->student_id);
-        $course = Course::findOrFail($request->course_id);
-
         // Check for duplicate enrollment
-        if ($student->courses()->where('course_id', $course->id)->exists()) {
+        $exists = Enrollment::where('student_id', $request->student_id)
+                            ->where('course_id', $request->course_id)
+                            ->exists();
+        
+        if ($exists) {
             return back()->with('error', 'Student is already enrolled in this course.');
         }
 
         // Check course capacity
-        if (!$course->hasAvailableSlot()) {
+        $course = Course::findOrFail($request->course_id);
+        $enrolledCount = Enrollment::where('course_id', $request->course_id)->count();
+        
+        if ($enrolledCount >= $course->capacity) {
             return back()->with('error', 'Course has reached maximum capacity.');
         }
 
-        // Enroll student
-        $student->courses()->attach($course->id);
+        // Create enrollment
+        Enrollment::create([
+            'student_id' => $request->student_id,
+            'course_id' => $request->course_id
+        ]);
 
-        return redirect()->route('courses.show', $course)
+        return redirect()->route('enrollments.index')
                          ->with('success', 'Student enrolled successfully.');
     }
 
     /**
-     * Remove an enrollment
+     * Remove the specified enrollment
      */
     public function destroy(Student $student, Course $course)
     {
-        $student->courses()->detach($course->id);
+        $enrollment = Enrollment::where('student_id', $student->id)
+                                 ->where('course_id', $course->id)
+                                 ->first();
         
-        return back()->with('success', 'Enrollment removed successfully.');
+        if ($enrollment) {
+            $enrollment->delete();
+            return back()->with('success', 'Enrollment removed successfully.');
+        }
+
+        return back()->with('error', 'Enrollment not found.');
     }
 }

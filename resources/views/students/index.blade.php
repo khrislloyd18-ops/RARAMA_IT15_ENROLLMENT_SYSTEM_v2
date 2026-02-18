@@ -48,7 +48,7 @@
 @guest
     <div class="alert alert-info mt-3">
         <i class="fas fa-info-circle"></i> 
-        <a href="{{ route('login') }}">Login</a> or <a href="{{ route('register') }}">Register</a> to add, edit, or delete students.
+        <a href="{{ route('login.choice') }}">Login</a> or <a href="{{ route('register') }}">Register</a> to add, edit, or delete students.
     </div>
 @endguest
 @endsection

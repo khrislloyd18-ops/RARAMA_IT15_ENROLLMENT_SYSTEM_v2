@@ -1,0 +1,290 @@
+/* resources/css/footer.css */
+
+/* Welcome Footer Styles */
+.welcome-footer {
+    background: #1a1a1a;
+    color: #fff;
+    margin-top: 0;
+    padding: 50px 0 0;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+.welcome-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #FF69B4, #FF1493, #FF69B4);
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+/* Footer Top Section */
+.footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* College Info Column */
+.college-info {
+    color: #ccc;
+}
+
+.footer-logo {
+    margin-bottom: 15px;
+}
+
+.logo-acfi {
+    font-size: 32px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FF69B4, #FF1493);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.college-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #FF69B4;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.college-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #999;
+}
+
+.founded, .mission {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    color: #888;
+    display: flex;
+    gap: 8px;
+}
+
+.founded i, .mission i {
+    color: #FF69B4;
+    margin-top: 2px;
+}
+
+/* Footer Titles */
+.footer-title {
+    color: #FF69B4;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, #FF69B4, #FF1493);
+    border-radius: 2px;
+}
+
+/* Footer Links */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #999;
+    text-decoration: none;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-links a i {
+    font-size: 11px;
+    color: #FF69B4;
+    transition: transform 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #FF69B4;
+    padding-left: 5px;
+}
+
+.footer-links a:hover i {
+    transform: translateX(3px);
+}
+
+/* Footer Middle Section */
+.footer-middle {
+    margin-bottom: 30px;
+    padding: 30px 0;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.description-box {
+    background: #222;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 4px solid #FF69B4;
+}
+
+.description-box p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.description-box strong {
+    color: #FF69B4;
+    font-weight: 600;
+}
+
+/* Footer Bottom Section */
+.footer-bottom {
+    margin-bottom: 30px;
+}
+
+.contact-info {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.location {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+}
+
+.location i {
+    color: #FF69B4;
+    font-size: 18px;
+}
+
+.contact-details {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.contact-item i {
+    color: #FF69B4;
+    font-size: 16px;
+}
+
+.contact-item a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: #FF69B4;
+}
+
+/* Footer Copyright Section */
+.footer-copyright {
+    padding: 25px 0;
+    border-top: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.copyright-text strong {
+    color: #FF69B4;
+    font-weight: 600;
+}
+
+.legal-links {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.legal-links a {
+    color: #888;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.legal-links a:hover {
+    color: #FF69B4;
+}
+
+.separator {
+    color: #444;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .footer-top {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-top {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-copyright {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-details {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .location {
+        flex-direction: column;
+        text-align: center;
+    }
+}

@@ -2,59 +2,105 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\ProfileUpdateRequest;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Redirect;
-use Illuminate\View\View;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+use App\Models\User;
+use App\Models\Student;
 
 class ProfileController extends Controller
 {
     /**
-     * Display the user's profile form.
+     * Show the profile edit form
      */
-    public function edit(Request $request): View
+    public function edit()
     {
-        return view('profile.edit', [
-            'user' => $request->user(),
-        ]);
+        $user = Auth::user();
+        $student = Student::where('email', $user->email)->first();
+        
+        return view('profile.edit', compact('user', 'student'));
     }
 
     /**
-     * Update the user's profile information.
+     * Update the user's profile information
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(Request $request)
     {
-        $request->user()->fill($request->validated());
+        $user = Auth::user();
+        $student = Student::where('email', $user->email)->first();
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        // Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users')->ignore($user->id),
+            ],
+            'first_name' => 'required|string|max:255',
+            'last_name' => 'required|string|max:255',
+            'student_number' => [
+                'required',
+                'string',
+                'size:6',
+                Rule::unique('students')->ignore($student->id),
+            ],
+        ], [
+            'email.unique' => 'This email is already in use by another account.',
+            'student_number.unique' => 'This student number is already taken.',
+            'student_number.size' => 'Student number must be exactly 6 digits.',
+        ]);
+
+        // Update user information
+        $user->update([
+            'name' => $request->name,
+            'email' => $request->email,
+        ]);
+
+        // Update student information
+        if ($student) {
+            $student->update([
+                'first_name' => $request->first_name,
+                'last_name' => $request->last_name,
+                'student_number' => $request->student_number,
+                'email' => $request->email, // Keep in sync with user email
+            ]);
         }
 
-        $request->user()->save();
-
-        return Redirect::route('profile.edit')->with('status', 'profile-updated');
+        return redirect()->route('profile.edit')
+            ->with('success', 'Profile updated successfully!');
     }
 
     /**
-     * Delete the user's account.
+     * Update the user's password
      */
-    public function destroy(Request $request): RedirectResponse
+    public function updatePassword(Request $request)
     {
-        $request->validateWithBag('userDeletion', [
-            'password' => ['required', 'current_password'],
+        $request->validate([
+            'current_password' => 'required',
+            'new_password' => 'required|string|min:8|confirmed',
+        ], [
+            'new_password.min' => 'Password must be at least 8 characters.',
+            'new_password.confirmed' => 'Password confirmation does not match.',
         ]);
 
-        $user = $request->user();
+        $user = Auth::user();
 
-        Auth::logout();
+        // Check current password
+        if (!Hash::check($request->current_password, $user->password)) {
+            return back()->withErrors([
+                'current_password' => 'The current password is incorrect.',
+            ]);
+        }
 
-        $user->delete();
+        // Update password
+        $user->update([
+            'password' => Hash::make($request->new_password),
+        ]);
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return Redirect::to('/');
+        return redirect()->route('profile.edit')
+            ->with('success', 'Password changed successfully!');
     }
 }
