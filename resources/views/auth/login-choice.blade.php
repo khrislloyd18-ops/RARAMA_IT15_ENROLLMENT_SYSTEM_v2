@@ -23,7 +23,7 @@
         }
 
         body {
-            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecf2 100%);
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -32,20 +32,33 @@
         }
 
         .choice-card {
-            max-width: 1100px;
+            max-width: 1200px;
             width: 100%;
             background: white;
             border-radius: 40px;
             overflow: hidden;
-            box-shadow: 0 30px 60px rgba(255, 20, 147, 0.2);
+            box-shadow: 0 30px 60px rgba(255, 20, 147, 0.3);
             border: 1px solid rgba(255, 20, 147, 0.1);
         }
 
         .choice-header {
-            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            background: linear-gradient(135deg, #FF69B4 0%, #FF1493 100%);
             padding: 50px 40px;
             text-align: center;
             color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            pointer-events: none;
         }
 
         .choice-header img {
@@ -55,23 +68,25 @@
             margin-bottom: 20px;
             background: white;
             padding: 5px;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .choice-header h1 {
             font-size: 48px;
             font-weight: 700;
             margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
         }
 
         .choice-header p {
             font-size: 18px;
             opacity: 0.95;
+            letter-spacing: 1px;
         }
 
         .choice-body {
             padding: 60px 40px;
+            background: linear-gradient(135deg, #FFF9FC 0%, #FFE4F0 100%);
         }
 
         .login-options {
@@ -85,8 +100,8 @@
             flex: 1;
             min-width: 300px;
             max-width: 400px;
-            background: #FFF9FC;
-            border: 3px solid #FFE4F0;
+            background: white;
+            border: 3px solid transparent;
             border-radius: 30px;
             padding: 50px 30px;
             text-align: center;
@@ -94,56 +109,83 @@
             cursor: pointer;
             text-decoration: none;
             display: block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.1);
+        }
+
+        .login-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF69B4, #FF1493, #FF69B4);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .login-option:hover::before {
+            transform: translateX(0);
         }
 
         .login-option:hover {
-            transform: translateY(-15px);
+            transform: translateY(-10px);
             border-color: #FF1493;
-            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.2);
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.25);
         }
 
         .option-icon {
-            width: 140px;
-            height: 140px;
+            width: 130px;
+            height: 130px;
             background: linear-gradient(135deg, #FF69B4, #FF1493);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 30px;
+            margin: 0 auto 25px;
             color: white;
-            font-size: 70px;
+            font-size: 60px;
             box-shadow: 0 15px 30px rgba(255, 20, 147, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .login-option:hover .option-icon {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.4);
         }
 
         .login-option h3 {
             color: #FF1493;
-            font-size: 32px;
+            font-size: 28px;
             font-weight: 700;
             margin-bottom: 15px;
         }
 
         .login-option p {
             color: #666;
-            font-size: 16px;
+            font-size: 15px;
             margin-bottom: 25px;
             line-height: 1.6;
         }
 
         .option-badge {
             display: inline-block;
-            background: #FFE4F0;
-            color: #FF1493;
-            padding: 10px 25px;
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            color: white;
+            padding: 12px 30px;
             border-radius: 50px;
             font-size: 15px;
             font-weight: 600;
             transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.2);
         }
 
         .login-option:hover .option-badge {
-            background: #FF1493;
-            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
         }
 
         .back-link {
@@ -157,9 +199,10 @@
             gap: 10px;
             color: #FF1493;
             text-decoration: none;
-            font-size: 18px;
+            font-size: 16px;
             font-weight: 500;
             padding: 12px 30px;
+            background: white;
             border: 2px solid #FF1493;
             border-radius: 50px;
             transition: all 0.3s ease;
@@ -169,10 +212,18 @@
             background: #FF1493;
             color: white;
             transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
         }
 
         .back-link i {
-            font-size: 16px;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .choice-header h1 {
+                font-size: 36px;
+            }
         }
 
         @media (max-width: 768px) {
@@ -181,7 +232,11 @@
             }
             
             .choice-header h1 {
-                font-size: 32px;
+                font-size: 28px;
+            }
+            
+            .choice-header p {
+                font-size: 16px;
             }
             
             .choice-body {
@@ -194,13 +249,13 @@
             
             .login-option {
                 min-width: 100%;
-                padding: 30px 20px;
+                padding: 40px 20px;
             }
             
             .option-icon {
                 width: 100px;
                 height: 100px;
-                font-size: 50px;
+                font-size: 45px;
             }
             
             .login-option h3 {
@@ -208,8 +263,33 @@
             }
             
             .back-link a {
-                font-size: 16px;
+                font-size: 14px;
                 padding: 10px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .choice-header img {
+                width: 80px;
+            }
+            
+            .choice-header h1 {
+                font-size: 24px;
+            }
+            
+            .option-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 35px;
+            }
+            
+            .login-option h3 {
+                font-size: 20px;
+            }
+            
+            .option-badge {
+                padding: 10px 20px;
+                font-size: 13px;
             }
         }
     </style>
@@ -230,9 +310,9 @@
                         <i class="fas fa-user-graduate"></i>
                     </div>
                     <h3>Student Login</h3>
-                    <p>Access your courses, enrollments,<br>and academic records</p>
+                    <p>Access your courses, track enrollments,<br>and manage your academic records</p>
                     <span class="option-badge">
-                        <i class="fas fa-arrow-right me-1"></i> Login as Student
+                        <i class="fas fa-arrow-right me-2"></i>Student Portal
                     </span>
                 </a>
                 
@@ -242,9 +322,9 @@
                         <i class="fas fa-chalkboard-teacher"></i>
                     </div>
                     <h3>Teacher Login</h3>
-                    <p>Manage courses, classes,<br>and approve enrollments</p>
+                    <p>Manage your courses, review requests,<br>and track student enrollments</p>
                     <span class="option-badge">
-                        <i class="fas fa-arrow-right me-1"></i> Login as Teacher
+                        <i class="fas fa-arrow-right me-2"></i>Faculty Portal
                     </span>
                 </a>
             </div>
